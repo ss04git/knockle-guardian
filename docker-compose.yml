@@ -1,0 +1,12 @@
+services:
+  api-text:
+    build:
+      context: .
+      dockerfile: infra/docker/Dockerfile.text
+    environment:
+      - KG_MODEL_PATH=/models/text_base
+    volumes:
+      - ./models/checkpoints/text_base:/models/text_base:ro
+    ports:
+      - "8080:8080"
+    restart: unless-stopped

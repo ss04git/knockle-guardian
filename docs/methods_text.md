@@ -1,0 +1,2 @@
+## Text Methods (MVP)
+We trained a compact transformer encoder (DistilBERT) on chat conversations normalized into turn-level segments with weak stage labels (benign, suspicious, grooming-stage-{1..5}). A multi-task setup is scaffolded; this MVP trains a binary grooming head with a lead-time–aware loss that upweights earlier turns in a session. The service exposes per-turn risk via a FastAPI endpoint for real-time scoring.
